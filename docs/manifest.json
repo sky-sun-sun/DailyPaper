@@ -461,23 +461,32 @@
       "count": 10
     }
   ],
-  "updatedAt": "2026-11-06 00:17:06",
-  "researchTopic": "行人过街行为与过街意图预测（Pedestrian Crossing Behavior / Intention Prediction），关注面向自动驾驶与智能交通的行人轨迹预测、行人动作/意图识别、车-人交互建模，以及相关的时序预测、因果推断与可解释性方法。",
+  "updatedAt": "2026-12-07 15:09:50",
+  "researchTopic": "研究方向聚焦于面向自动驾驶与智能交通系统的行人过街行为与意图预测（Pedestrian Crossing Behavior and Intention Prediction），重点关注复杂交通环境下的车-人交互建模、安全关键场景下的不确定性量化与风险感知预测，以及融合时序建模、因果推断与可解释人工智能（XAI）的高可靠决策支持方法。",
   "keywords": [
     "Pedestrian Crossing Intention Prediction",
     "Pedestrian Crossing Behavior Prediction",
+    "Pedestrian Intention Estimation",
+    "Pedestrian Crossing Forecasting",
+    "Pedestrian Crossing Anticipation",
     "Temporal Modeling",
     "Explainable Pedestrian Prediction",
     "Interpretable Time Series Prediction",
+    "Explainable Artificial Intelligence",
+    "Counterfactual Explanation",
     "Causal Inference for Time Series",
     "Causal Representation Learning",
-    "Counterfactual Explanation",
+    "Causal Discovery",
     "Safety-Critical Pedestrian Prediction",
     "Risk-Aware Prediction",
+    "Risk-Aware Decision Making",
+    "Trustworthy Autonomous Driving",
+    "Vulnerable Road Users",
     "Uncertainty Quantification",
     "Prediction Calibration",
+    "Confidence Calibration",
     "Selective Prediction",
     "Out-of-Distribution Detection",
-    "Trustworthy Autonomous Driving"
+    "Conformal Prediction"
   ]
 }

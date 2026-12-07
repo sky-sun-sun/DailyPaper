@@ -1,15 +1,24 @@
 Pedestrian Crossing Intention Prediction
 Pedestrian Crossing Behavior Prediction
+Pedestrian Intention Estimation
+Pedestrian Crossing Forecasting
+Pedestrian Crossing Anticipation
 Temporal Modeling
 Explainable Pedestrian Prediction
 Interpretable Time Series Prediction
+Explainable Artificial Intelligence
+Counterfactual Explanation
 Causal Inference for Time Series
 Causal Representation Learning
-Counterfactual Explanation
+Causal Discovery
 Safety-Critical Pedestrian Prediction
 Risk-Aware Prediction
+Risk-Aware Decision Making
+Trustworthy Autonomous Driving
+Vulnerable Road Users
 Uncertainty Quantification
 Prediction Calibration
+Confidence Calibration
 Selective Prediction
 Out-of-Distribution Detection
-Trustworthy Autonomous Driving
+Conformal Prediction
