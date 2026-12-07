@@ -1,8 +1,7 @@
 name: Daily Paper Tracker
 
+# 定时触发由 cron-job.org 调用 workflow_dispatch API 完成
 on:
-  # schedule:
-  #   - cron: "0 23 * * *"
   workflow_dispatch:
 
 permissions:
