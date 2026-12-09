@@ -1,6 +1,10 @@
 {
   "dates": [
     {
+      "date": "2026-12-09",
+      "count": 13
+    },
+    {
       "date": "2026-12-08",
       "count": 13
     },
@@ -465,7 +469,7 @@
       "count": 10
     }
   ],
-  "updatedAt": "2026-12-08 00:09:32",
+  "updatedAt": "2026-12-09 00:10:39",
   "researchTopic": "研究方向聚焦于面向自动驾驶与智能交通系统的行人过街行为与意图预测（Pedestrian Crossing Behavior and Intention Prediction），重点关注复杂交通环境下的车-人交互建模、安全关键场景下的不确定性量化与风险感知预测，以及融合时序建模、因果推断与可解释人工智能（XAI）的高可靠决策支持方法。",
   "keywords": [
     "Pedestrian Crossing Behavior Prediction",
