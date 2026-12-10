@@ -155,6 +155,8 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}a{color:var(--ink)
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
 
 .toc-heading{display:flex;justify-content:space-between;align-items:baseline;gap:6px}.toc-count{color:var(--muted);font-weight:500;font-size:12px;white-space:nowrap}
+.report-content>h2:first-child{margin-top:0}.raw-link{flex-shrink:0}
+@media(max-width:420px){.topbar-actions .raw-link{width:38px;min-height:38px}.topbar-actions .latest-button{padding-inline:10px}.topbar-actions{gap:5px}.current-date{font-size:12px}}
 </style>
 </head>
 <body>
@@ -193,6 +195,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}a{color:var(--ink)
                 <span class="breadcrumb">论文日报</span><span class="breadcrumb-divider" aria-hidden="true">/</span><span class="current-date" id="current-date">研究论文日报</span>
             </div>
             <div class="topbar-actions">
+                <a class="icon-button raw-link" id="raw-report-link" href="#" target="_blank" rel="noopener noreferrer" hidden aria-label="查看 Markdown" title="查看 Markdown"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6M9 16h6"/></svg></a>
                 <button class="text-button latest-button" id="latest-top-button" aria-label="阅读最新日报">最新日报</button>
                 <a class="icon-button" href="https://github.com/sky-sun-sun/DailyPaper" target="_blank" rel="noopener noreferrer" aria-label="打开 GitHub 仓库">
                     <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .7a11.5 11.5 0 0 0-3.64 22.4c.58.1.79-.25.79-.55v-2.15c-3.22.7-3.9-1.36-3.9-1.36-.52-1.34-1.28-1.7-1.28-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.78 2.7 1.27 3.36.97.1-.75.4-1.27.73-1.56-2.57-.29-5.27-1.29-5.27-5.72 0-1.26.45-2.3 1.19-3.11-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.17 1.19a10.9 10.9 0 0 1 5.78 0c2.2-1.5 3.17-1.19 3.17-1.19.63 1.59.23 2.77.11 3.06.74.81 1.19 1.85 1.19 3.11 0 4.44-2.71 5.42-5.29 5.71.42.36.79 1.06.79 2.14v3.17c0 .31.21.66.8.55A11.5 11.5 0 0 0 12 .7Z"></path></svg>
@@ -202,27 +205,9 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}a{color:var(--ink)
         </header>
 
         <div class="page">
-            <section class="overview" aria-labelledby="page-title">
-                <div class="eyebrow" id="edition-label">Research digest</div>
-                <div class="overview-heading">
-                    <div>
-                        <h1 id="page-title">每日论文</h1>
-                        <p class="overview-description" id="edition-description">按研究相关度排序 · 精读与速读</p>
-                    </div>
-                    
-                </div>
-
-                </section>
             <div class="workspace">
 
             <section class="report-shell" aria-label="论文日报正文">
-                <div class="report-toolbar">
-                    <div>
-                        <span class="report-toolbar-title">本期论文</span>
-                        <span class="report-toolbar-date" id="report-date">等待选择</span>
-                    </div>
-                    <a class="text-button" id="raw-report-link" href="#" target="_blank" rel="noopener noreferrer" hidden>查看 Markdown</a>
-                </div>
                 <article class="report-content" id="content">
                     <div class="empty-state">
                         <h2>选择一份日报开始阅读</h2>
@@ -397,10 +382,6 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}a{color:var(--ink)
             activeDate = date;
             updateActiveNavigation(date);
             document.getElementById("current-date").textContent = date;
-            const localDate = new Date(date + "T12:00:00");
-            document.getElementById("edition-label").textContent = new Intl.DateTimeFormat("zh-CN",{year:"numeric",month:"long",day:"numeric",weekday:"long"}).format(localDate);
-            document.getElementById("edition-description").textContent = "按研究相关度排序 · 精读与速读";
-            document.getElementById("report-date").textContent = date;
             document.getElementById("raw-report-link").hidden = true;
             document.getElementById("report-toc").textContent = "正在加载目录…";
             document.getElementById("toc-count").textContent = "";
@@ -479,10 +460,16 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}a{color:var(--ink)
                 caption.textContent = parts[2];
                 heading.append(caption);
             });
-            const reportSummary = article.querySelector(":scope > blockquote:first-of-type");
-            if (reportSummary) {
-                const walker = document.createTreeWalker(reportSummary, NodeFilter.SHOW_TEXT);
-                while (walker.nextNode()) walker.currentNode.textContent = walker.currentNode.textContent.replace(/[🎯⚡📚]/gu,"");
+            // Display the paper list directly; retain the original Markdown archive intact.
+            const firstSection = article.querySelector(":scope > h2.section-deep")
+                || article.querySelector(":scope > h2.section-quick")
+                || Array.from(article.children).find(node =>
+                    node.matches("h3") || (node.matches("h2") && /^\d+$/.test(node.textContent.trim()))
+                );
+            if (firstSection) {
+                while (article.firstChild && article.firstChild !== firstSection) {
+                    article.firstChild.remove();
+                }
             }
 
             article.querySelectorAll("code").forEach(code => {
@@ -529,15 +516,6 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}a{color:var(--ink)
                 if (node?.nodeType === 1 && node.tagName === "HR") node.remove();
             });
 
-            article.querySelectorAll(":scope > blockquote").forEach(quote => {
-                if (!quote.textContent.trim().startsWith("研究主题")) return;
-                const details = document.createElement("details");
-                details.className = "historical-topic";
-                const summary = document.createElement("summary");
-                summary.textContent = "查看本期研究主题";
-                quote.before(details);
-                details.append(summary, quote);
-            });
             article.querySelectorAll(".paper-card > p").forEach(paragraph => {
                 const label = paragraph.querySelector(":scope > strong:first-child");
                 if (!label || !/^\[(试图解决的问题|核心方法|创新与效果)\]$/.test(label.textContent.trim())) return;
@@ -591,9 +569,6 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}a{color:var(--ink)
                 if (note.textContent.trim()) note.classList.add("relevance-note");
                 else note.remove();
             });
-            const deepCount = article.querySelectorAll(".paper-card:not(.legacy-card)").length;
-            const quickCount = article.querySelectorAll(".quick-paper").length;
-            if (deepCount && quickCount) document.getElementById("edition-description").textContent = (deepCount + quickCount) + " 篇论文  ·  " + deepCount + " 篇精读  /  " + quickCount + " 篇速读";
             article.querySelectorAll(".paper-card blockquote").forEach(quote => {
                 const details = document.createElement("details");
                 details.className = "abstract-toggle";
@@ -647,7 +622,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}a{color:var(--ink)
             }
         }
         function showEmptyReport() {
-            document.getElementById("report-date").textContent = "暂无报告";
+            document.getElementById("current-date").textContent = "暂无报告";
             document.getElementById("report-toc").textContent = "暂无目录";
             document.getElementById("toc-count").textContent = "";
             elements.content.innerHTML = '<div class="empty-state"><h2>还没有论文日报</h2><p>运行一次 Daily Paper Tracker 后，报告会自动出现在这里。</p></div>';
