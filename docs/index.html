@@ -415,7 +415,10 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}a{color:var(--ink)
 
                 const markdown = await response.text();
                 if (typeof marked === "undefined") throw new Error("Markdown 渲染组件加载失败，请检查网络后刷新");
-                const rendered = marked.parse(markdown, { breaks: true, gfm: true });
+                // The generated summaries may use single newlines or blank lines.
+                // Normalize only the three known analysis labels so each becomes a separate paragraph.
+                const normalizedMarkdown = markdown.replace(/([^\r\n])\r?\n(?=[ \t]*\*\*\[(?:试图解决的问题|核心方法|创新与效果)\]\*\*[ \t]*[：:])/g, "$1\n\n");
+                const rendered = marked.parse(normalizedMarkdown, { breaks: true, gfm: true });
                 elements.content.innerHTML = typeof DOMPurify === "undefined" ? rendered : DOMPurify.sanitize(rendered);
                 enhanceReport();
                 buildReportNavigation();
